@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import time
+
+"""Advent of Code 2026
+    Day 1
+    Dusty Shed
+"""
+
+def sort_dict_by_value(data):
+    itens = list(data.items())
+    for i in range(len(itens)-1):
+        for j in range(len(itens)-1-i):
+            if itens[j][1] >  itens[j+1][1]:
+                itens[j],itens[j+1]=itens[j+1],itens[j]
+    return dict(itens)
+
+def count_frequencies(elements):
+    itens  = dict.fromkeys(set(elements), 0)
+    for item in elements:
+        itens[item] += 1
+    return itens
+
+def multiply_top_three_frequent_ids(elements):
+    values = count_frequencies(elements)
+    values = sort_dict_by_value(values)
+    a, b, c = list(values)[-3:]
+    return a*b*c
+
+def measure_time(func, *args, **kwargs):
+    start_time = time.time()
+    result = func(*args, **kwargs)
+    elapsed_time = time.time() - start_time
+    return result, elapsed_time
+
+def read_file(filename):
+    with open(filename) as f:
+        raw_lines = f.readlines()
+        lines = [int(token) for line in raw_lines for token in line.split() if token.isdigit()]
+    return lines
+
+def main():
+    print('Advent of Code 2026')
+    print('--- Day 1: Dusty Shed ---')
+    print("Part 1: ", end="")
+    file = read_file('input.txt')
+    
+    result, elapsed_time = measure_time(multiply_top_three_frequent_ids, file)
+    print(f'The result of multiplying the three most frequent IDs is: {result} ({elapsed_time:.8f} seconds)')
+
+if __name__ == '__main__':
+    main()
