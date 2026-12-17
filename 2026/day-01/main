@@ -28,6 +28,12 @@ def multiply_top_three_frequent_ids(elements):
     a, b, c = list(values)[-3:]
     return a*b*c
 
+def multiply_three_least_frequent_ids(elements):
+    values = count_frequencies(elements)
+    values = sort_dict_by_value(values)
+    a,b,c = list(values)[:3]
+    return a*b*c
+
 def measure_time(func, *args, **kwargs):
     start_time = time.time()
     result = func(*args, **kwargs)
@@ -48,6 +54,10 @@ def main():
     
     result, elapsed_time = measure_time(multiply_top_three_frequent_ids, file)
     print(f'The result of multiplying the three most frequent IDs is: {result} ({elapsed_time:.8f} seconds)')
+
+    print("Part 2: ", end="")
+    result, elapsed_time = measure_time(multiply_three_least_frequent_ids, file)
+    print(f'The result of multiplying the three least frequent IDs is: {result} ({elapsed_time:.8f} seconds)')
 
 if __name__ == '__main__':
     main()
